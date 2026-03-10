@@ -34,11 +34,12 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Databse Local
-*.db
-*.db-journal
-*.sqlite
-*.sqlite3
+# Database Local
+# Permitida la subida por solicitud del usuario
+# *.db
+# *.db-journal
+# *.sqlite
+# *.sqlite3
 
 # Idea / VSCode 
 .idea/
