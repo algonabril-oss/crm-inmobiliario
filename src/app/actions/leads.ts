@@ -157,7 +157,7 @@ export async function getLeadsGroupedByStatus(filters?: LeadFilters) {
     for (const lead of leads) {
         const estado = lead.estado as EstadoLead;
         if (grouped[estado]) {
-            grouped[estado].push(lead);
+            grouped[estado].push(lead as any);
         }
     }
 

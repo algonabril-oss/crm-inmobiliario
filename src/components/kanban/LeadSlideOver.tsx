@@ -27,6 +27,8 @@ export type SlideOverLead = {
     deletedAt: Date | null;
     resultadoCierre: string | null;
     motivoPerdida: string | null;
+    userId: string;
+    client?: any | null;
 };
 
 interface LeadSlideOverProps {
