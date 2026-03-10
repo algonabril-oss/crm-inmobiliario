@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  name         String?
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Lead {
+  id              String    @id @default(uuid())
+  fullName        String    @map("full_name")
+  phone           String?
+  email           String?
+  origen          String    @default("WEB")
+  operacion       String    @default("VENTA")
+  zona            String?
+  presupuesto     Float     @default(0)
+  estado          String    @default("NUEVO")
+  resultadoCierre String?   @map("resultado_cierre")
+  motivoPerdida   String?   @map("motivo_perdida")
+  proximaAccion   String?   @map("proxima_accion")
+  fechaAccion     DateTime? @map("fecha_accion")
+  notas           String?
+  deletedAt       DateTime? @map("deleted_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  client          Client?
+
+  @@index([estado])
+  @@index([estado, fechaAccion])
+  @@index([zona])
+  @@index([origen])
+  @@index([operacion])
+  @@map("leads")
+}
+
+model Client {
+  id          String   @id @default(uuid())
+  leadId      String   @unique @map("lead_id")
+  lead        Lead     @relation(fields: [leadId], references: [id])
+  fullName    String   @map("full_name")
+  phone       String?
+  email       String?
+  operacion   String?
+  zona        String?
+  presupuesto Float?
+  notas       String?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("clients")
+}

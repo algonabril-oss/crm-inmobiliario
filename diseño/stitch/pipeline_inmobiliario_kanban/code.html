@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0f49bd",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<header class="sticky top-0 z-20 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-primary/20 px-4 py-3">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">domain</span>
+<h1 class="text-xl font-bold tracking-tight">RealEstate CRM</h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 rounded-full bg-slate-200 dark:bg-primary/20 text-slate-700 dark:text-slate-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white font-bold text-xs">JD</div>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-slate-100 dark:bg-primary/10 border-none rounded-xl py-2.5 pl-10 pr-4 focus:ring-2 focus:ring-primary text-sm" placeholder="Buscar lead, zona o presupuesto..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto hide-scrollbar">
+<button class="flex items-center gap-1 shrink-0 px-3 py-1.5 rounded-full bg-primary text-white text-xs font-medium">
+<span class="material-symbols-outlined text-sm">filter_list</span> Filtrar
+                </button>
+<button class="flex items-center gap-1 shrink-0 px-3 py-1.5 rounded-full bg-slate-200 dark:bg-primary/20 text-xs font-medium">
+                    Prioridad Alta
+                </button>
+<button class="flex items-center gap-1 shrink-0 px-3 py-1.5 rounded-full bg-slate-200 dark:bg-primary/20 text-xs font-medium">
+                    Ventas
+                </button>
+<button class="flex items-center gap-1 shrink-0 px-3 py-1.5 rounded-full bg-slate-200 dark:bg-primary/20 text-xs font-medium">
+                    Inversores
+                </button>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col overflow-hidden">
+<div class="flex overflow-x-auto hide-scrollbar px-4 py-3 border-b border-slate-200 dark:border-primary/10 bg-slate-50 dark:bg-background-dark/50">
+<div class="flex gap-6 min-w-max">
+<a class="flex flex-col items-center border-b-2 border-primary pb-2 px-1" href="#">
+<span class="text-xs font-bold text-primary">NUEVO</span>
+<span class="text-[10px] text-slate-500 font-medium">12 Leads</span>
+</a>
+<a class="flex flex-col items-center border-b-2 border-transparent pb-2 px-1 opacity-60" href="#">
+<span class="text-xs font-bold">CONTACTADO</span>
+<span class="text-[10px] text-slate-500 font-medium">8 Leads</span>
+</a>
+<a class="flex flex-col items-center border-b-2 border-transparent pb-2 px-1 opacity-60" href="#">
+<span class="text-xs font-bold">VISITA</span>
+<span class="text-[10px] text-slate-500 font-medium">5 Leads</span>
+</a>
+<a class="flex flex-col items-center border-b-2 border-transparent pb-2 px-1 opacity-60" href="#">
+<span class="text-xs font-bold">OFERTA</span>
+<span class="text-[10px] text-slate-500 font-medium">3 Leads</span>
+</a>
+<a class="flex flex-col items-center border-b-2 border-transparent pb-2 px-1 opacity-60" href="#">
+<span class="text-xs font-bold">CERRADO</span>
+<span class="text-[10px] text-slate-500 font-medium">21 Leads</span>
+</a>
+</div>
+</div>
+<section class="flex-1 overflow-y-auto p-4 space-y-4">
+<div class="bg-white dark:bg-primary/5 rounded-xl border border-slate-200 dark:border-primary/20 p-4 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 w-1 h-full bg-primary"></div>
+<div class="flex justify-between items-start mb-3">
+<div>
+<h3 class="font-bold text-slate-900 dark:text-slate-100">Carlos Méndez</h3>
+<p class="text-xs text-slate-500 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">location_on</span> Retiro, Madrid
+                        </p>
+</div>
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-1 rounded">ALTA PRIORIDAD</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-4">
+<div class="bg-slate-50 dark:bg-primary/10 p-2 rounded-lg">
+<p class="text-[10px] text-slate-500 uppercase font-semibold">Presupuesto</p>
+<p class="text-sm font-bold text-primary">450.000 €</p>
+</div>
+<div class="bg-slate-50 dark:bg-primary/10 p-2 rounded-lg">
+<p class="text-[10px] text-slate-500 uppercase font-semibold">Fecha Entrada</p>
+<p class="text-sm font-bold">12 Oct 2023</p>
+</div>
+</div>
+<div class="flex items-center gap-3 pt-3 border-t border-slate-100 dark:border-primary/10">
+<div class="flex-1">
+<p class="text-[10px] text-slate-500 uppercase font-semibold">Próxima acción</p>
+<p class="text-xs font-medium text-slate-700 dark:text-slate-300">Llamada de seguimiento</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-slate-500 uppercase font-semibold">Vence</p>
+<p class="text-xs font-bold text-orange-500">Hoy, 16:00</p>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-primary/5 rounded-xl border border-slate-200 dark:border-primary/20 p-4 shadow-sm">
+<div class="flex justify-between items-start mb-3">
+<div>
+<h3 class="font-bold text-slate-900 dark:text-slate-100">Lucía García</h3>
+<p class="text-xs text-slate-500 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">location_on</span> Sant Gervasi, BCN
+                        </p>
+</div>
+<span class="bg-slate-100 dark:bg-slate-800 text-slate-500 text-[10px] font-bold px-2 py-1 rounded">ESTÁNDAR</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-4">
+<div class="bg-slate-50 dark:bg-primary/10 p-2 rounded-lg">
+<p class="text-[10px] text-slate-500 uppercase font-semibold">Presupuesto</p>
+<p class="text-sm font-bold text-primary">820.000 €</p>
+</div>
+<div class="bg-slate-50 dark:bg-primary/10 p-2 rounded-lg">
+<p class="text-[10px] text-slate-500 uppercase font-semibold">Fecha Entrada</p>
+<p class="text-sm font-bold">11 Oct 2023</p>
+</div>
+</div>
+<div class="flex items-center gap-3 pt-3 border-t border-slate-100 dark:border-primary/10">
+<div class="flex-1">
+<p class="text-[10px] text-slate-500 uppercase font-semibold">Próxima acción</p>
+<p class="text-xs font-medium text-slate-700 dark:text-slate-300">Enviar dossier PDF</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-slate-500 uppercase font-semibold">Vence</p>
+<p class="text-xs font-bold">Mañana</p>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-primary/5 rounded-xl border border-slate-200 dark:border-primary/20 p-4 shadow-sm">
+<div class="flex justify-between items-start mb-3">
+<div>
+<h3 class="font-bold text-slate-900 dark:text-slate-100">Roberto Fernández</h3>
+<p class="text-xs text-slate-500 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">location_on</span> Malasaña, Madrid
+                        </p>
+</div>
+<span class="bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 text-[10px] font-bold px-2 py-1 rounded">URGENTE</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-4">
+<div class="bg-slate-50 dark:bg-primary/10 p-2 rounded-lg">
+<p class="text-[10px] text-slate-500 uppercase font-semibold">Presupuesto</p>
+<p class="text-sm font-bold text-primary">315.000 €</p>
+</div>
+<div class="bg-slate-50 dark:bg-primary/10 p-2 rounded-lg">
+<p class="text-[10px] text-slate-500 uppercase font-semibold">Fecha Entrada</p>
+<p class="text-sm font-bold">10 Oct 2023</p>
+</div>
+</div>
+<div class="flex items-center gap-3 pt-3 border-t border-slate-100 dark:border-primary/10">
+<div class="flex-1">
+<p class="text-[10px] text-slate-500 uppercase font-semibold">Próxima acción</p>
+<p class="text-xs font-medium text-slate-700 dark:text-slate-300">Agendar visita piso piloto</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-slate-500 uppercase font-semibold">Vence</p>
+<p class="text-xs font-bold text-red-500">Atrasado</p>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4 pb-20">
+<p class="text-xs text-slate-500">Mostrando <span class="font-bold text-slate-700 dark:text-slate-300">1-20</span> de 50</p>
+<div class="flex gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded bg-slate-200 dark:bg-primary/20 disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-white text-xs font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-slate-200 dark:bg-primary/20 text-xs font-bold">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-slate-200 dark:bg-primary/20 text-xs font-bold">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-slate-200 dark:bg-primary/20">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<div class="fixed bottom-20 right-4">
+<button class="w-14 h-14 rounded-full bg-primary text-white shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+<nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-[#192233] border-t border-slate-200 dark:border-[#232f48] px-2 py-2 flex items-center justify-around z-30">
+<a class="flex flex-col items-center gap-1 text-primary p-2" href="#">
+<span class="material-symbols-outlined fill-1">view_kanban</span>
+<span class="text-[10px] font-bold">Pipeline</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-[#92a4c9] p-2" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-medium">Leads</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-[#92a4c9] p-2" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-[10px] font-medium">Agenda</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-[#92a4c9] p-2" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Ajustes</span>
+</a>
+</nav>
+</body></html>
