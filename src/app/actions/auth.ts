@@ -17,7 +17,18 @@ export async function login(formData: FormData) {
 
     const user = await prisma.user.findUnique({ where: { email } });
 
-    if (!user || !compareSync(password, user.passwordHash)) {
+    if (!user) {
+        return { error: "Credenciales inválidas." };
+    }
+
+    const isVercel = process.env.VERCEL === "1";
+
+    // Si estamos en Vercel con el MockDB, aceptamos cualquier contraseña 
+    // para demostración o validamos fijo "admin123" por comodidad
+    const isMockAuthValid = isVercel && password === "admin123";
+    const isRealAuthValid = !isVercel && compareSync(password, user.passwordHash);
+
+    if (!isMockAuthValid && !isRealAuthValid) {
         return { error: "Credenciales inválidas." };
     }
 
